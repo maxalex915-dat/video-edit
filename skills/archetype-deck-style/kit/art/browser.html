@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"></head><body>
+<!-- A browser window, tilted, showing a site being checked: a grid of page tiles with status dots and a scan band.
+     DATA: {url, counter, tilt:[rx,ry,rz], scan:0..1} -->
+<div id="root"></div>
+<script>
+const D = Object.assign({url:'archetype-group.com',counter:'1,240 pages checked',tilt:[26,-14,2],scan:.55}, window.DATA||{});
+const w=1200,h=620,k=Math.min(W/(w*1.1),H/(h*1.25));
+const tiles = Array.from({length:18}).map((_,i)=>{const bad=i%5===2,warn=i%4===1;return `<div style="height:128px;border-radius:14px;background:#F6F9FA;border:1px solid #E6EEF0;padding:12px;position:relative"><div style="height:46px;border-radius:8px;background:linear-gradient(135deg,rgba(127,188,66,.25),rgba(0,185,239,.25) 55%,rgba(112,203,243,.25))"></div>${[0,1,2].map(r=>`<div class="bar ${r?'l':''}" style="margin-top:9px;width:${90-r*22}%"></div>`).join('')}<span style="position:absolute;right:10px;top:10px;width:14px;height:14px;border-radius:9px;background:${bad?'#D9483B':warn?'#E8A33D':'#3FA45A'}"></span></div>`;}).join('');
+document.getElementById('root').innerHTML = `<div style="position:absolute;inset:0;perspective:2200px;display:flex;align-items:center;justify-content:center"><div class="card" style="width:${w}px;height:${h}px;overflow:hidden;transform:scale(${k}) rotateX(${D.tilt[0]}deg) rotateY(${D.tilt[1]}deg) rotateZ(${D.tilt[2]}deg)">
+<div style="height:54px;display:flex;align-items:center;gap:10px;padding:0 22px;border-bottom:1px solid #E6EEF0">${['#ff6058','#ffbd2e','#28c940'].map(c=>`<span style="width:12px;height:12px;border-radius:9px;background:${c}"></span>`).join('')}<span style="margin-left:16px;flex:1;background:#F1F6F7;border-radius:99px;padding:8px 18px;font-size:18px;color:#5B6F74">${D.url}</span><b style="font-size:18px">${D.counter}</b></div>
+<div style="position:relative;padding:26px;display:grid;grid-template-columns:repeat(6,1fr);gap:16px">${tiles}<div style="position:absolute;left:0;right:0;top:${D.scan*100}%;height:90px;background:linear-gradient(180deg,transparent,rgba(0,185,239,.18) 70%,rgba(0,185,239,.5));border-bottom:3px solid #00B9EF"></div></div></div></div>`;
+</script></body></html>

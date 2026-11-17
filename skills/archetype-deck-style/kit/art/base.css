@@ -1,0 +1,13 @@
+/* Shared look for illustrations: the same tokens as tokens.json */
+:root{--green:#7FBC42;--cyan:#00B9EF;--sky:#70CBF3;--ink:#10242A;--mute:#5B6F74;--teal:#055E63;--mist:#F3F6F6;
+  --grad:linear-gradient(95deg,#7FBC42 0%,#00B9EF 55%,#70CBF3 100%);
+  --halo:0 0 0 6px rgba(255,255,255,.35),0 0 70px 12px rgba(255,255,255,.5),0 30px 60px -30px rgba(0,90,120,.35);
+  --line:#E6EEF0;--soft:#F1F6F7}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:transparent;font-family:Inter,Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.disp{font-family:'Inter Display',Inter,sans-serif;letter-spacing:-.03em}
+.gradtext{background:var(--grad);-webkit-background-clip:text;color:transparent}
+.card{background:rgba(255,255,255,.97);border-radius:26px;box-shadow:var(--halo)}
+.pill{display:inline-block;border-radius:99px;padding:4px 12px;font-weight:700;font-size:13px}
+.up{color:#2F7A4A;background:#E7F4EA}.down{color:#B3261E;background:#FBE9E7}
+.bar{height:9px;border-radius:5px;background:#DDE5E5}.bar.l{background:#EAF0F0}

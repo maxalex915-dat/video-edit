@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"></head><body>
+<!-- A big score dial: 270-degree glass track with ticks, brand-gradient arc, number in the gradient, label.
+     DATA: {value: 72, label: 'Site health', max: 100} -->
+<div id="root"></div>
+<script>
+const D = Object.assign({value:72,label:'Site health',max:100}, window.DATA||{});
+const S = Math.min(W,H), r = S/2-34, c = S/2, a0 = 135, span = 270;
+const pt = d => [c + r*Math.cos(d*Math.PI/180), c + r*Math.sin(d*Math.PI/180)];
+const arc = (f,t) => {const [x0,y0]=pt(f),[x1,y1]=pt(t);return `M ${x0} ${y0} A ${r} ${r} 0 ${t-f>180?1:0} 1 ${x1} ${y1}`;};
+const end = a0 + span*D.value/D.max, [hx,hy] = pt(end);
+const ticks = Array.from({length:28}).map((_,i)=>{const d=a0+span*i/27,[x0,y0]=pt(d),k=(r-44)/r;return `<line x1="${x0}" y1="${y0}" x2="${c+(x0-c)*k}" y2="${c+(y0-c)*k}" stroke="rgba(16,36,42,.14)" stroke-width="${i%9?1.5:3}" transform="translate(${(c-x0)*.12},${(c-y0)*.12})"/>`;}).join('');
+document.getElementById('root').innerHTML = `<div style="position:absolute;left:${(W-S)/2}px;top:${(H-S)/2}px;width:${S}px;height:${S}px">
+<svg width="${S}" height="${S}" style="position:absolute;overflow:visible"><defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7FBC42"/><stop offset=".55" stop-color="#00B9EF"/><stop offset="1" stop-color="#70CBF3"/></linearGradient><filter id="b" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+<path d="${arc(a0,a0+span)}" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="${S*.08}" stroke-linecap="round"/><path d="${arc(a0,a0+span)}" fill="none" stroke="rgba(16,36,42,.06)" stroke-width="${S*.08}" stroke-linecap="round"/>${ticks}
+<path d="${arc(a0,end)}" fill="none" stroke="url(#g)" stroke-width="${S*.08}" stroke-linecap="round" filter="url(#b)" opacity=".55"/><path d="${arc(a0,end)}" fill="none" stroke="url(#g)" stroke-width="${S*.08}" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="${S*.026}" fill="#fff"/></svg>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="disp gradtext" style="font-size:${S*.28}px;font-weight:600;line-height:1.05">${D.value}</div><div class="disp" style="font-size:${S*.052}px;font-weight:600;color:#3d5359">${D.label}</div></div></div>`;
+</script></body></html>

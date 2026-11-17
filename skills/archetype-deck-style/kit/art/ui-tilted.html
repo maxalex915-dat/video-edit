@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"></head><body>
+<!-- A product window tilted in 3D with a white halo: sidebar, header, KPI cards, one hero chart.
+     DATA: {app, page, kpis:[[label,value,delta,up]], series:[...], chartTitle, nav:[...], tilt:[rx,ry,rz]} -->
+<div id="root"></div>
+<script>
+const D = Object.assign({app:'Marketing Dashboard', page:'Home', nav:['Home','Insights','Website','Search','Social','Email','Site Audit'],
+  kpis:[['Total impressions','164,715','5.9%',false],['Engagements','4,916','32.0%',true],['Followers','60,318','1.2%',true],['Site health','72','+6',true]],
+  series:[62,58,70,64,76,60,55,66,72,58,64,60,70,82,230,120,66,60,72,64,58,62,68,60,64,70], chartTitle:'Impressions, last 30 days', tilt:[18,-14,2]}, window.DATA||{});
+const w = 1400, h = 860, k = Math.min(W/(w*1.08), H/(h*1.12));
+const mx = Math.max(...D.series), pts = D.series.map((v,i)=>`${(i/(D.series.length-1))*760},${230-(v/mx)*200}`).join(' ');
+document.getElementById('root').innerHTML = `
+<div style="position:absolute;inset:0;perspective:2400px;display:flex;align-items:center;justify-content:center">
+ <div class="card" style="width:${w}px;height:${h}px;transform:scale(${k}) rotateX(${D.tilt[0]}deg) rotateY(${D.tilt[1]}deg) rotateZ(${D.tilt[2]}deg);display:flex;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(244,249,250,.94))">
+  <div style="width:230px;background:rgba(241,246,247,.9);padding:26px 18px;border-right:1px solid #fff">
+   <div style="display:flex;align-items:center;gap:10px;margin-bottom:26px"><span style="width:30px;height:30px;border-radius:9px;background:var(--grad)"></span><b style="font-size:15px">${D.app}</b></div>
+   ${D.nav.map((n,i)=>`<div style="padding:10px 14px;border-radius:99px;font-size:15px;margin-bottom:6px;${i===0?'background:#055E63;color:#fff;font-weight:700':'color:#5B6F74'}">${n}</div>`).join('')}
+  </div>
+  <div style="flex:1;padding:28px 32px">
+   <div style="display:flex;justify-content:space-between;align-items:center"><div><div class="disp" style="font-size:28px;font-weight:700">${D.page}</div><div style="color:var(--mute);font-size:14px">Every channel, updated automatically</div></div><span class="pill up">● Updated 4 hours ago</span></div>
+   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px">
+    ${D.kpis.map(([l,v,d,u],i)=>`<div style="background:${i===0?'var(--grad)':'#fff'};color:${i===0?'#fff':'inherit'};border-radius:20px;padding:18px;box-shadow:0 0 0 1px rgba(5,60,63,.06),0 10px 24px -14px rgba(0,90,120,.3)"><div style="font-size:14px;font-weight:600;opacity:.85">${l}</div><div class="disp" style="font-size:34px;font-weight:700;margin-top:6px">${v}</div><span class="pill ${u?'up':'down'}" style="${i===0?'background:rgba(255,255,255,.25);color:#fff':''}">${u?'▲':'▼'} ${d}</span></div>`).join('')}
+   </div>
+   <div style="margin-top:20px;background:#fff;border-radius:22px;padding:22px 24px;box-shadow:0 0 0 1px rgba(5,60,63,.06)">
+    <div style="font-weight:700;font-size:17px">${D.chartTitle}</div>
+    <svg width="100%" height="250" viewBox="0 0 760 240" preserveAspectRatio="none" style="margin-top:8px">
+     <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#7FBC42"/><stop offset=".55" stop-color="#00B9EF"/><stop offset="1" stop-color="#70CBF3"/></linearGradient>
+      <linearGradient id="a" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#00B9EF" stop-opacity=".3"/><stop offset="1" stop-color="#00B9EF" stop-opacity="0"/></linearGradient></defs>
+     ${[0,1,2,3].map(i=>`<line x1="0" x2="760" y1="${30+i*60}" y2="${30+i*60}" stroke="#EDF2F3"/>`).join('')}
+     <polygon points="0,240 ${pts} 760,240" fill="url(#a)"/><polyline points="${pts}" fill="none" stroke="url(#g)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    </svg>
+   </div>
+  </div>
+ </div>
+</div>`;
+</script></body></html>
