@@ -67,6 +67,8 @@ function text(s, runs, x, y, w, h, o = {}) {
     charSpacing: o.track ? PT(size) * o.track : (size >= 48 ? PT(size) * T.type.trackingDisplay : 0), lineSpacingMultiple: o.lh || (size >= 48 ? 0.95 : 1.15), transparency: o.transparency || 0, fit: 'none', autoFit: false, wrap: true});
 }
 const display = (s, runs, x, y, w, h, size, o = {}) => text(s, runs, x, y, w, h, {face: FD, size, ...o});
+// slide titles: up to ~12 words (claim-style action titles); long ones step down a size to stay on one line
+const titleSize = (t, size, w) => { const len = (typeof t === 'string' ? t : t.map((r) => r.text).join('')).length; return Math.max(44, Math.min(size, Math.floor(w / (len * 0.5)))); };
 // frosted glass: see-through white, white edge, brand-tinted soft shadow (the ground shows through)
 function glass(s, x, y, w, h, o = {}) {
   s.addShape(SH.roundRect, {x: IN(x), y: IN(y), w: IN(w), h: IN(h), rectRadius: IN(o.r ?? T.radius.glass), fill: {color: 'FFFFFF', transparency: o.clear ?? 58},
@@ -102,6 +104,7 @@ function footer(s, n, dark) {
   text(s, DECK.footer || 'Archetype Group', 120, 1010, 900, 30, {size: 15, color: dark ? C.white : C.mute, transparency: dark ? 25 : 0});
   text(s, String(n).padStart(2, '0'), 1700, 1010, 100, 30, {size: 15, color: dark ? C.white : C.mute, align: 'right', transparency: dark ? 25 : 0});
 }
+// light grounds (mist, glow, white) are one shared image per lift; only fluid slides use their seed
 function bgSlide(d, kind, seed, lift) {
   const s = pptx.addSlide();
   s.background = {path: ground(kind, kind === 'fluid' ? seed : 0, lift)};
@@ -173,7 +176,7 @@ const L = {
   // Three (or four) glass cards with a gradient badge, a short title and two lines.
   async cards(d, n) {
     const s = bgSlide(d, 'mist', n, 0.55);
-    display(s, d.title, 120, 110, 1500, 120, 64, {});
+    display(s, d.title, 120, 110, 1500, 120, titleSize(d.title, 64, 1600), {});
     if (d.subtitle) text(s, d.subtitle, 124, 220, 1400, 60, {size: 28, color: C.mute});
     const k = d.cards.length, gap = 32, w = (1680 - gap * (k - 1)) / k;
     d.cards.forEach((c, i) => {
@@ -181,7 +184,7 @@ const L = {
       glass(s, x, y, w, 440);
       badge(s, c.badge || String(i + 1), x + 40, y + 44, 72);
       display(s, c.title, x + 40, y + 160, w - 80, 120, 40, {face: FD});
-      text(s, c.text, x + 40, y + 290, w - 80, 200, {size: 24, color: C.mute});
+      text(s, c.text, x + 40, y + 290, w - 80, 130, {size: k > 3 ? 21 : 24, color: C.mute});
     });
     footer(s, n);
   },
@@ -243,7 +246,7 @@ const L = {
   // Process: steps as glass cards on a line, gradient dots on the line.
   async process(d, n) {
     const s = bgSlide(d, 'mist', n, 0.5);
-    display(s, d.title, 120, 110, 1500, 120, 64);
+    display(s, d.title, 120, 110, 1500, 120, titleSize(d.title, 64, 1600));
     const k = d.steps.length, gap = 28, w = (1680 - gap * (k - 1)) / k, y = 470;
     s.addShape(SH.line, {x: IN(160), y: IN(y - 70), w: IN(1600), h: 0, line: {color: C.cyan, width: 2, transparency: 40}});
     d.steps.forEach((st, i) => {
@@ -255,13 +258,37 @@ const L = {
     });
     footer(s, n);
   },
+  // Projects: 2 to 4 glass project sheets side by side. Each: a teal place pill, the project type, the client as a
+  // descriptor, a hairline, then up to 3 label / value rows (scope, size, status). For signed wins and project news.
+  // fields: title, subtitle, projects[{place, title, client, rows[[label, value]]}]
+  async projects(d, n) {
+    const s = bgSlide(d, 'mist', n, 0.5);
+    display(s, d.title, 120, 110, 1600, 120, titleSize(d.title, 64, 1600));
+    if (d.subtitle) text(s, d.subtitle, 124, 220, 1400, 60, {size: 28, color: C.mute});
+    const k = d.projects.length, gap = 32, w = (1680 - gap * (k - 1)) / k, y = 320, h = 620;
+    d.projects.forEach((p, i) => {
+      const x = 120 + i * (w + gap);
+      glass(s, x, y, w, h);
+      if (p.place) pill(s, p.place, x + 40, y + 40, {size: 18, fill: C.teal, flat: true});
+      display(s, p.title, x + 40, y + 112, w - 80, 100, 40, {face: FD});
+      if (p.client) text(s, p.client, x + 40, y + 172, w - 80, 70, {size: 22, color: C.mute});
+      s.addShape(SH.line, {x: IN(x + 40), y: IN(y + 262), w: IN(w - 80), h: 0, line: {color: C.ink, width: 0.75, transparency: 75}});
+      (p.rows || []).slice(0, 3).forEach(([label, value], j) => {
+        const ry = y + 292 + j * 100;
+        text(s, label.toUpperCase(), x + 40, ry, w - 80, 26, {size: 15, bold: true, color: C.mute, track: 0.1});
+        text(s, value, x + 40, ry + 30, w - 80, 64, {size: 26, bold: true, lh: 1.05});
+      });
+    });
+    footer(s, n);
+  },
   // Action plan board on the fluid ground: glass columns, white cards (the video's To do / In progress / Done).
+  // The last column shows ticks (done) unless doneColumn: false (e.g. future priorities by owner).
   async plan(d, n) {
     const s = bgSlide(d, 'fluid', d.seed ?? 4);
     display(s, d.title, 0, 70, 1920, 100, 60, {align: 'center', color: C.white});
     const cols = d.columns, k = cols.length, gap = 32, w = (1680 - gap * (k - 1)) / k;
     cols.forEach((col, i) => {
-      const x = 120 + i * (w + gap), y = 210;
+      const x = 120 + i * (w + gap), y = 210, done = d.doneColumn !== false && i === k - 1;
       glass(s, x, y, w, 760, {clear: 72, r: 30});
       text(s, col.name, x + 28, y + 22, w - 120, 40, {size: 24, bold: true, color: C.white});
       text(s, String(col.cards.length), x + w - 80, y + 22, 52, 40, {size: 20, bold: true, color: C.white, align: 'right'});
@@ -271,14 +298,14 @@ const L = {
         s.addShape(SH.rect, {x: IN(x + 20), y: IN(cy + 18), w: IN(6), h: IN(96), fill: {color: C.GRAD}, line: {color: C.cyan, width: 0}});
         if (c.tag) text(s, c.tag.toUpperCase(), x + 46, cy + 16, 300, 24, {size: 15, bold: true, color: C.GRAD, track: 0.12});
         text(s, c.title, x + 46, cy + 44, w - 150, 70, {size: 23, bold: true, lh: 1.05});
-        if (c.who) { s.addShape(SH.ellipse, {x: IN(x + w - 92), y: IN(cy + 76), w: IN(40), h: IN(40), fill: {color: i === k - 1 ? C.GRAD : C.teal}, line: {color: 'FFFFFF', width: 1.5}}); text(s, i === k - 1 ? '✓' : c.who, x + w - 92, cy + 76, 40, 40, {size: 15, bold: true, color: C.white, align: 'center', valign: 'middle'}); }
+        if (c.who) { s.addShape(SH.ellipse, {x: IN(x + w - 92), y: IN(cy + 76), w: IN(40), h: IN(40), fill: {color: done ? C.GRAD : C.teal}, line: {color: 'FFFFFF', width: 1.5}}); text(s, done ? '✓' : c.who, x + w - 92, cy + 76, 40, 40, {size: 15, bold: true, color: C.white, align: 'center', valign: 'middle'}); }
       });
     });
   },
   // Before / after: the old way faded on the left, the new way in a glass card with gradient ticks.
   async compare(d, n) {
     const s = bgSlide(d, 'mist', n, 0.6);
-    display(s, d.title, 120, 110, 1600, 120, 64);
+    display(s, d.title, 120, 110, 1600, 120, titleSize(d.title, 64, 1600));
     text(s, d.before.label, 120, 300, 700, 40, {size: 22, bold: true, color: C.mute, track: 0.1});
     d.before.items.forEach((it, i) => text(s, it, 120, 360 + i * 90, 700, 80, {size: 30, color: C.ink, transparency: 55}));
     glass(s, 960, 280, 840, 640, {clear: 50});
@@ -289,7 +316,7 @@ const L = {
   // Chart cards: two or three live-looking chart cards (illustrations) with a title.
   async charts(d, n) {
     const s = bgSlide(d, 'mist', n, 0.6);
-    display(s, d.title, 120, 110, 1600, 120, 64);
+    display(s, d.title, 120, 110, 1600, 120, titleSize(d.title, 64, 1600));
     const k = d.cards.length, gap = 32, w = (1680 - gap * (k - 1)) / k, h = w * 0.68;
     for (const [i, c] of d.cards.entries()) img(s, await art('chart-card', c, Math.round(w), Math.round(h)), 120 + i * (w + gap), 300, w, h);
     footer(s, n);

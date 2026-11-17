@@ -1,6 +1,6 @@
 # Layouts and storylines
 
-The 17 layouts of `kit/scripts/build_deck.cjs`, what each is for, and its fields. A full working example of every
+The 18 layouts of `kit/scripts/build_deck.cjs`, what each is for, and its fields. A full working example of every
 layout is `kit/deck.example.json` (its rendered contact sheet: `kit/example_sheet.jpg`).
 
 ## Contents
@@ -17,7 +17,7 @@ Write the slide titles as a story first; the titles alone should tell it. Then p
 chips (the sprawl) > showcase (the product) > feature x 2 to 3 > scores or charts (proof) > bigNumber (the saving)
 > process (how to start) > closing.
 
-**Project or sector update (8 to 12)**: cover > section > bigNumber (the headline result) > cards (three outcomes)
+**Project or sector update (8 to 12)**: cover > agenda (as takeaways) > statement or bigNumber (the headline result) > projects > cards (three outcomes)
 > charts > compare (before / after) > quote (client, approved) > plan (next steps) > closing.
 
 **Pitch (8 to 10)**: cover > statement (their challenge) > problems > cards (our answer) > showcase or feature
@@ -43,11 +43,17 @@ one quote per deck.
 | `bigNumber` | glow | the one figure | `value`, `label`, `caption`, `size` |
 | `charts` | mist | 2 or 3 metrics | `title`, `cards[{title, value, delta, up, series[], kind: line or bars, note}]` |
 | `process` | mist | 3 to 5 steps | `title`, `steps[{title, text}]` |
-| `plan` | fluid | next steps as a board | `title`, `columns[{name, cards[{tag, title, who}]}]` (last column = done, ticks) |
+| `plan` | fluid | next steps as a board | `title`, `columns[{name, cards[{tag, title, who}]}]`, `doneColumn` (default true: last column shows ticks; false for future work by owner) |
+| `projects` | mist | 2 to 4 projects signed, delivered or in progress | `title`, `subtitle`, `projects[{place, title, client, rows[[label, value]]}]` (3 rows) |
 | `compare` | mist | before / after, old / new | `title`, `before {label, items[]}`, `after {label, items[]}` |
 | `quote` | fluid | an approved quote | `quote`, `name`, `role`, `seed` |
 | `closing` | white | last slide | `tagline`, `contact` |
-Every slide also takes `notes` (speaker notes: sources, FACTS TO CONFIRM).
+Every slide also takes `notes` (speaker notes: sources, FACTS TO CONFIRM). Write each item in the notes as a short
+sentence ending with a full stop, so the archetype-writing linter reads them correctly.
+
+Text fields accept a plain string or a list of runs: `[{"text": "Three new projects,", "br": true}, {"text": "one green goal"}]`
+(`br` forces a line break after the run; `grad: true` puts a run in the brand gradient; `bold`, `color` also work).
+Agenda items for update decks can be written as the takeaways themselves ("Three new projects signed").
 
 Illustration templates for `art`: `ui-tilted` (data: `app`, `page`, `nav[]`, `kpis[[label, value, delta, up]]`,
 `series[]`, `chartTitle`, `tilt[rx, ry, rz]`), `chart-card`, `dial`, `browser` (`url`, `counter`, `tilt`, `scan`).
@@ -58,10 +64,10 @@ Illustration templates for `art`: `ui-tilted` (data: `app`, `page`, `nav[]`, `kp
 |---|---|
 | cover title | 8 words, 2 lines |
 | statement | `big` up to ~5 characters at 230 px (shorten or lower `bigSize`), `rest` one line |
-| any slide title | 8 words, one line on content slides |
+| any slide title | up to ~12 words (claim-style allowed); long titles step down to 44 px to stay on one line |
 | agenda | 6 items, 5 words each |
 | problems | 4 items; long items shrink automatically, keep them under 30 characters |
-| cards | 4 cards; title 5 words, text 25 words |
+| cards | 3 cards: title 5 words, text 25 words; 4 cards: title 4 words, text 12 words |
 | feature | title + gradient phrase 12 words; 3 points of 6 words |
 | process | 5 steps; title 3 words, text 15 words |
 | plan | 3 or 4 columns, 4 cards each, card title 6 words |

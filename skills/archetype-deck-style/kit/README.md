@@ -10,7 +10,7 @@ node scripts/build_deck.cjs deck.json out/deck.pptx && python3 scripts/post.py o
 |---|---|
 | `tokens.json` | colours, type, radii, glass values (the single source for the look) |
 | `deck.example.json` | every layout with sample content (Marketing Dashboard briefing); `example_sheet.jpg` is its render |
-| `scripts/build_deck.cjs` | 17 layouts as editable PowerPoint (pptxgenjs) |
+| `scripts/build_deck.cjs` | 18 layouts as editable PowerPoint (pptxgenjs) |
 | `scripts/post.py` | brand gradient on marked text and shapes, moving-background autoplay + loop, Morph transitions |
 | `scripts/backgrounds.py` | fluid, mist, glow and white grounds |
 | `scripts/fluid_loop.py` | seamless looping MP4 of the fluid ground (+ poster) |

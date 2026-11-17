@@ -1,6 +1,6 @@
 ---
 name: archetype-deck-style
-description: Archetype Group's modern deck style, taken from the Marketing Dashboard launch video - fluid brand-gradient grounds (with an optional seamless moving-gradient video background), light mist grounds with a rising colour bloom and dot grid, frosted glass cards, tilted product UI illustrations, score dials, gradient numbers, Inter type and Morph transitions. Builds editable PowerPoint (.pptx) decks from a short content file with 17 ready layouts. Use this skill whenever someone at Archetype (or for archetype industry, archetype reality, archetype_y) wants slides, a deck, a presentation, a pitch, a briefing, a keynote, a cover slide, a section divider or a single slide that should look modern, premium, "like the launch video", Apple-keynote-like, or in the brand gradient - even if they only say "make this into slides" or "make it look better".
+description: Archetype Group's modern deck style, taken from the Marketing Dashboard launch video - fluid brand-gradient grounds (with an optional seamless moving-gradient video background), light mist grounds with a rising colour bloom and dot grid, frosted glass cards, tilted product UI illustrations, score dials, gradient numbers, Inter type and Morph transitions. Builds editable PowerPoint (.pptx) decks from a short content file with 18 ready layouts. Use this skill whenever someone at Archetype (or for archetype industry, archetype reality, archetype_y) wants slides, a deck, a presentation, a pitch, a briefing, a keynote, a cover slide, a section divider or a single slide that should look modern, premium, "like the launch video", Apple-keynote-like, or in the brand gradient - even if they only say "make this into slides" or "make it look better".
 ---
 
 # Archetype deck style
@@ -10,6 +10,9 @@ bright, airy and calm, with the brand gradient behaving like a slow liquid, cont
 product screens tilted in 3D. It is a **modern layer on top of the official Brand Guidelines (2022)**: the official
 logo, logo rules and brand colours stay exactly as they are; this skill adds grounds, glass, type scale, illustrations
 and layouts for digital and marketing decks.
+
+Where the archetype-writing skill refers to a companion "archetype-visual" skill and it is not installed, this skill
+is the visual layer to use; the Brand Guidelines still win on anything about the logo.
 
 Words on the slides follow the **archetype-writing** skill (company voice, verified facts, no em dashes, sentence
 case). Load it whenever you write slide copy. For a single feature-overview bento slide, the **archetype-bento**
@@ -63,6 +66,26 @@ skill is the specialist; this skill's tokens match it.
 6. **Deliver** the .pptx (and the PDF if asked), with a short list: what is placeholder, which facts to confirm,
    that fonts must be installed (or the deck exported to PDF) on the presenting machine, and that the moving
    background and Morph need PowerPoint 2019 / 365.
+
+## Decisions settled by testing
+
+- **Titles**: content-slide titles may be claim-style action titles (the archetype-writing rule) up to about 12 words;
+  the builder steps long titles down a size to keep them on one line. Cover and statement titles stay short.
+- **Placeholder data**: illustrations draw convincing numbers, so a made-up figure in a chart, dial or app window
+  reads as a real result. Pass `"sample": true` in the illustration's data to stamp it SAMPLE DATA, or keep
+  unverified figures in text layouts with [brackets]. Never ship an unmarked placeholder inside a picture.
+- **Entity decks** (archetype industry, reality, _y): the kit ships the Group logo only. Put the entity's official
+  logo files (colour and white PNG) in `kit/assets/logo/` and call `logo()` with their names; until then, use the
+  Group logo and say so in the hand-over.
+- **Vietnamese**: Inter and Inter Display cover all Vietnamese diacritics (Bình Dương, Bắc Ninh render correctly). If
+  a Vietnamese-language deck must follow the writing skill's Roboto rule, set `font.text` and `font.display` in
+  `tokens.json` to Roboto before building.
+- **Industrial and building content**: the illustrations are software screens. For projects use the `projects`
+  layout (place pill, type, client descriptor, scope, size, status) and `bigNumber` / `cards`; site photos and maps
+  are not yet templates (add them as new illustrations following `references/design-language.md` section 6).
+- **Moving backgrounds cost ~2.5 to 3.5 MB each**: cover plus at most one or two statements.
+- **Improving the kit**: layouts or illustrations added while working on a deck belong back in this skill's `kit/`
+  (with an example in `deck.example.json`), so the next deck gets them.
 
 ## Defaults when the brief is thin
 

@@ -90,6 +90,7 @@ Fonts: Inter and Inter Display (free, OFL). Install them on the presenting machi
 - **Chart card** (`chart-card`): white card, title, big number, change pill, gradient line + area (or bars with the
   best one in the gradient).
 - **Browser check** (`browser`): a tilted browser window, grid of page tiles with status dots, a cyan scan band.
+Any illustration showing unverified figures gets `"sample": true` (a SAMPLE DATA stamp).
 New illustrations follow the same recipe: real-looking data, white/glass surfaces, the brand gradient for the one
 thing that matters, a halo instead of a hard shadow, slight 3D tilt. No stock icons, no clip-art people, no photos
 of screens.

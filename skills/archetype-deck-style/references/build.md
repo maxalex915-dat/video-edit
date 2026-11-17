@@ -3,7 +3,7 @@
 ## Setup (once per machine)
 
 ```bash
-cp -r <skill>/kit my-deck && cd my-deck
+cp -r <skill>/kit my-deck && cd my-deck   # the kit ships without node_modules and without build output
 npm install                 # pptxgenjs, playwright (for illustrations)
 npx playwright install chromium   # only if no Chromium is available
 pip install numpy pillow    # grounds and the moving background
@@ -27,8 +27,8 @@ Grounds and illustrations are cached in `out/build/`; delete it after changing `
 |---|---|
 | `backgrounds.py` | fluid / mist / glow / white grounds as 2560 x 1440 JPEG (only brand colours and white) |
 | `fluid_loop.py` | seamless 8 s loop of the fluid ground (MP4, ~2.5 MB) + poster still; `--size 1080x1350` for social |
-| `render_art.cjs` | one illustration (`art/*.html`) to a transparent PNG at 2x, with its data |
-| `build_deck.cjs` | the 17 layouts; content from `deck.json` |
+| `render_art.cjs` | one illustration (`art/*.html`) to a transparent PNG at 2x, with its data (`"sample": true` stamps SAMPLE DATA) |
+| `build_deck.cjs` | the 18 layouts; content from `deck.json` |
 | `post.py` | marker colour `#010203` -> brand gradient (text horizontal, shapes diagonal); videos to the back, autoplay, loop, muted; Morph transitions with a fade fallback (`--no-morph` to skip); removes zip folder entries that break SharePoint co-editing |
 | `preview.py` | LibreOffice PDF and a numbered contact sheet |
 | `logos.cjs` | regenerates the colour and white logo PNGs from the official SVGs |
